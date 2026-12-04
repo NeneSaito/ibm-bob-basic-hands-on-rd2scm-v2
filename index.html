@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bob よくある質問(FAQ)</title>
+  <link rel="icon" href="bob.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem("faq-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {
+      // localStorageが使えない場合はライトテーマのまま表示する
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-link" href="https://www.ibm.com/products/bob">
+        <img class="logo" src="bob.svg" alt="Bob(IBM Bob 製品ページを開く)" width="48" height="48">
+      </a>
+      <div>
+        <h1>Bob よくある質問(FAQ)</h1>
+        <p class="lead">Bobに関するよくある質問と回答をまとめています。</p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">ダークテーマ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist" aria-label="表示切り替え">
+      <button id="tab-list" class="tab" type="button" role="tab" aria-selected="true" aria-controls="faq-list">FAQ一覧</button>
+      <button id="tab-history" class="tab" type="button" role="tab" aria-selected="false" aria-controls="faq-list">閲覧履歴</button>
+    </div>
+
+    <section id="controls" class="controls" aria-label="検索と絞り込み">
+      <label class="search-label" for="search-input">キーワードで検索</label>
+      <input id="search-input" class="search-input" type="search" placeholder="例: MCP、モード、コマンド" autocomplete="off">
+      <div id="category-filter" class="category-filter" role="group" aria-label="カテゴリで絞り込み"></div>
+      <p id="result-count" class="result-count" aria-live="polite"></p>
+    </section>
+
+    <section id="faq-list" role="tabpanel" aria-label="FAQ一覧"></section>
+
+    <p id="empty-state" class="empty-state" hidden>該当する質問が見つかりませんでした。キーワードやカテゴリを変更してください。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>このFAQは <code>qa.md</code> の内容を日本語に翻訳して作成しています。</p>
+    </div>
+  </footer>
+
+  <script src="faq-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+:root {
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --border: #e0e0e0;
+  --text: #262626;
+  --muted: #525252;
+  --accent: #0f62fe;
+  --accent-soft: #edf3ff;
+  --accent-gradient: linear-gradient(90deg, #0f62fe, #a56eff);
+  --accent-gradient-strong: linear-gradient(90deg, #0f62fe, #8a3ffc);
+  --focus: #0f62fe;
+  --hover: #f4f4f4;
+  --code-bg: #f4f4f4;
+  --radius: 8px;
+}
+
+[data-theme="dark"] {
+  --bg: #161616;
+  --surface: #262626;
+  --border: #393939;
+  --text: #f4f4f4;
+  --muted: #c6c6c6;
+  --accent-soft: #263654;
+  --focus: #78a9ff;
+  --hover: #333333;
+  --code-bg: #161616;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ヘッダー */
+.site-header {
+  position: relative;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-gradient);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-inner > div {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.logo-link {
+  display: block;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+}
+
+.logo {
+  display: block;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+
+.lead {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* テーマ切替 */
+.theme-toggle {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.theme-toggle[aria-pressed="true"] {
+  border-color: var(--focus);
+  background: var(--accent-soft);
+}
+
+/* タブ(FAQ一覧 / 閲覧履歴) */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: var(--accent-soft);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--focus);
+  font-weight: 600;
+}
+
+/* 検索・絞り込み */
+.controls {
+  margin: 24px 0 8px;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.category-button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.category-button:hover {
+  background: var(--accent-soft);
+}
+
+.category-button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent-gradient-strong);
+  color: #ffffff;
+}
+
+.result-count {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* FAQ一覧 */
+.category-title {
+  margin: 28px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid;
+  border-image: var(--accent-gradient) 1;
+  font-size: 1.2rem;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  background: var(--surface);
+}
+
+.faq-question {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.faq-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.faq-toggle[aria-expanded="true"]::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.faq-toggle:hover {
+  background: var(--hover);
+}
+
+.faq-answer {
+  padding: 4px 16px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.faq-answer[hidden] {
+  display: none;
+}
+
+.faq-answer p {
+  margin: 8px 0;
+}
+
+.faq-answer ul {
+  margin: 8px 0;
+  padding-left: 1.4em;
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* 空状態 */
+.empty-state {
+  margin: 32px 0;
+  padding: 24px 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+/* フッター */
+.site-footer {
+  margin-top: 48px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* フォーカス */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+}
