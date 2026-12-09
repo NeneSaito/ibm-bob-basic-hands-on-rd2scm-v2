@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>よくある質問 | Bob FAQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-link" href="https://www.ibm.com/products/bob" target="_blank" rel="noopener noreferrer">
+        <img src="bob.svg" alt="Bob 製品ページ" width="56" height="56">
+      </a>
+      <div class="header-text">
+        <h1>よくある質問</h1>
+        <p class="subtitle">Bobに関するFAQ</p>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">ダークテーマ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="検索と絞り込み">
+      <label class="visually-hidden" for="search">キーワードで検索</label>
+      <input id="search" type="search" placeholder="キーワードで検索" autocomplete="off">
+      <div id="tabs" class="tabs" role="group" aria-label="カテゴリ"></div>
+      <p id="count" class="count" aria-live="polite"></p>
+    </section>
+
+    <section id="faq-list" aria-label="FAQ一覧"></section>
+    <p id="empty" class="empty" hidden>該当する質問が見つかりませんでした。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">出典: qa.md</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

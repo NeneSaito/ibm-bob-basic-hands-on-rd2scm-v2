@@ -1,0 +1,230 @@
+:root {
+  --accent: #0f62fe;
+  --accent-purple: #a56eff;
+  --text: #262626;
+  --muted: #525252;
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --border: #e0e0e0;
+  --border-strong: #8d8d8d;
+  --hover: #e8e8e8;
+  --code-bg: #e0e0e0;
+  --focus: #0043ce;
+  --header-bg: linear-gradient(to right, #0f62fe 0%, #0f62fe 50%, #a56eff 100%);
+}
+
+[data-theme="dark"] {
+  --text: #f4f4f4;
+  --muted: #c6c6c6;
+  --bg: #161616;
+  --surface: #262626;
+  --border: #6f6f6f;
+  --border-strong: #8d8d8d;
+  --hover: #333333;
+  --code-bg: #393939;
+  --focus: #78a9ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-header {
+  background: var(--header-bg);
+  color: #ffffff;
+  padding: 24px 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-link {
+  flex: none;
+  display: block;
+  line-height: 0;
+}
+
+.logo-link img { display: block; }
+
+.header-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-header h1 { margin: 0; font-size: 1.75rem; }
+.subtitle { margin: 4px 0 0; }
+
+.theme-toggle {
+  margin-left: auto;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: #262626;
+  border: 1px solid #ffffff;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: #161616; }
+
+main.container { padding-top: 24px; padding-bottom: 32px; }
+
+.controls { margin-bottom: 24px; }
+
+#search {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-bottom: 2px solid var(--muted);
+  border-radius: 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tab {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.tab:hover { border-color: var(--accent-purple); }
+
+.tab[aria-pressed="true"] {
+  color: #ffffff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.count {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.faq-category { margin-bottom: 28px; }
+
+.faq-category h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  padding-left: 10px;
+  border-left: 4px solid var(--accent-purple);
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.faq-item h3 { margin: 0; font-size: 1rem; }
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.faq-question:hover { background: var(--hover); }
+
+.icon {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--accent-purple);
+  border-bottom: 2px solid var(--accent-purple);
+  transform: rotate(45deg);
+}
+
+.faq-question[aria-expanded="true"] .icon { transform: rotate(-135deg); }
+
+.faq-answer { padding: 0 16px 14px; }
+.faq-answer[hidden] { display: none; }
+.faq-answer p { margin: 0 0 8px; }
+.faq-answer ul { margin: 0 0 8px; padding-left: 1.4em; }
+
+.faq-answer code {
+  padding: 1px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  border-radius: 3px;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty[hidden] { display: none; }
+
+.site-footer {
+  padding: 16px 0 32px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-header :focus-visible { outline-color: #ffffff; }
+
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .site-header h1 { font-size: 1.4rem; }
+  .faq-question { padding: 12px; }
+  .faq-answer { padding: 0 12px 12px; }
+}
