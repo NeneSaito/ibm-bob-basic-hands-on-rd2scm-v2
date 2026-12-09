@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>よくある質問(FAQ) | Bob</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-link" href="https://www.ibm.com/products/bob" target="_blank" rel="noopener noreferrer">
+        <img class="logo" src="bob.svg" alt="Bob(IBM Bobの製品ページへ)">
+      </a>
+      <div class="header-text">
+        <h1>よくある質問(FAQ)</h1>
+        <p class="lead">AI搭載のコーディングパートナー「Bob」に関するよくある質問と回答をまとめています。</p>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">ダークテーマ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist" aria-label="表示切り替え">
+      <button type="button" role="tab" id="tab-faq" class="tab" aria-controls="panel-faq" aria-selected="true">FAQ一覧</button>
+      <button type="button" role="tab" id="tab-history" class="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1">閲覧履歴</button>
+    </div>
+
+    <div role="tabpanel" id="panel-faq" aria-labelledby="tab-faq">
+    <section class="controls" aria-label="FAQの絞り込み">
+      <div class="search-field">
+        <label for="search-input">キーワード検索</label>
+        <input id="search-input" type="search" placeholder="例: MCP、モード、コマンド" autocomplete="off">
+      </div>
+      <div class="category-filter" id="category-filter" role="group" aria-label="カテゴリで絞り込み"></div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </section>
+
+    <p class="empty-message" id="empty-message" hidden>該当する質問が見つかりませんでした</p>
+
+    <div id="faq-list"></div>
+    </div>
+
+    <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+      <p class="empty-message" id="history-empty" hidden>閲覧履歴はまだありません</p>
+      <ul class="history-list" id="history-list"></ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>このFAQは静的なページです。ページの読み込み時に外部サーバーとの通信は行いません。</p>
+    </div>
+  </footer>
+
+  <script src="faq-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+:root {
+  --accent: #0f62fe;
+  --accent-text: #0043ce;
+  --on-accent: #ffffff;
+  --bg: #f4f4f4;
+  --surface: #ffffff;
+  --text: #262626;
+  --text-muted: #525252;
+  --border: #e0e0e0;
+  --hover-strong: #e5eeff;
+  --hover-soft: #f0f5ff;
+  --code-bg: #e0e0e0;
+  --focus: #0f62fe;
+  --radius: 6px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #78a9ff;
+  --accent-text: #78a9ff;
+  --on-accent: #161616;
+  --bg: #161616;
+  --surface: #262626;
+  --text: #f4f4f4;
+  --text-muted: #c6c6c6;
+  --border: #393939;
+  --hover-strong: #393939;
+  --hover-soft: #303030;
+  --code-bg: #393939;
+  --focus: #ffb000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background: linear-gradient(90deg, #0f62fe 0%, #0f62fe 75%, #a56eff 100%);
+  color: #ffffff;
+  padding: 24px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-link {
+  flex-shrink: 0;
+  display: block;
+  line-height: 0;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.theme-toggle[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0043ce;
+}
+
+.site-header h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  line-height: 1.4;
+}
+
+.lead {
+  margin: 0;
+}
+
+main.container {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+.controls {
+  margin-bottom: 24px;
+}
+
+.search-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.filter-button {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  background: var(--hover-strong);
+}
+
+.filter-button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: var(--hover-soft);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.history-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-link {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-link:hover {
+  background: var(--hover-soft);
+}
+
+.result-count {
+  margin: 16px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.empty-message {
+  padding: 24px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.faq-category {
+  margin-bottom: 32px;
+}
+
+.faq-category h2 {
+  margin: 0 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 1.25rem;
+}
+
+.faq-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-item {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.faq-question {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.faq-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-toggle:hover {
+  background: var(--hover-soft);
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.faq-toggle[aria-expanded="true"] .faq-icon {
+  transform: rotate(-135deg);
+}
+
+.faq-answer {
+  padding: 0 16px 16px;
+}
+
+.faq-answer p {
+  margin: 8px 0 0;
+}
+
+.faq-answer ul {
+  margin: 8px 0 0;
+  padding-left: 1.5em;
+}
+
+.faq-answer code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-header :focus-visible {
+  outline-color: #ffffff;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.site-footer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+
+  .site-header {
+    padding: 16px 0;
+    background: linear-gradient(90deg, #0f62fe 0, #0f62fe calc(100% - 16px), #a56eff 100%);
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .header-text {
+    flex-basis: calc(100% - 64px);
+  }
+
+  .site-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .faq-toggle {
+    padding: 12px;
+  }
+
+  .faq-answer {
+    padding: 0 12px 12px;
+  }
+}
